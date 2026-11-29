@@ -1,6 +1,8 @@
 import { access, readFile, stat } from 'node:fs/promises';
 import { polishedWorkflows, stages, totalScore, workflows } from '../src/data/catalog.js';
 import { applyHumanDecision, runStates, runWorkflow, simulateUnavailableDependency } from '../src/lib/engine.js';
+import { renderSource } from '../src/lib/case-source.js';
+import { detailViews, homeViews } from './site-views.mjs';
 import { linkedinContent } from '../content/linkedin/content-data.mjs';
 
 const checks = [];
@@ -72,6 +74,11 @@ for (const workflow of workflows) {
   const fresh = runWorkflow(workflow.id, workflow.scenarios[0].input, { seen: new Set() });
   const approved = applyHumanDecision(fresh, 'approve', 'synthetic test approval');
   check(`${workflow.id}: approval prepares but never writes`, approved.state.code === runStates.approved.code && approved.result.externalWritePerformed === false && approved.adapter.writesPerformed === 0);
+  const blocked = runs.filter((run) => run.result.blocked);
+  check(`${workflow.id}: a hard stop cannot be approved`, blocked.every((run) => applyHumanDecision(run, 'approve') === run));
+  const rejected = applyHumanDecision(blocked[0], 'reject', 'synthetic rejection');
+  check(`${workflow.id}: rejection preserves the block, audit note and zero writes`, rejected.result.blocked && rejected.result.preparedPayload === null && rejected.audit.at(-1).detail.includes('synthetic rejection') && rejected.adapter.writesPerformed === 0);
+  check(`${workflow.id}: final decisions cannot be overwritten`, applyHumanDecision(approved, 'reject') === approved && applyHumanDecision(rejected, 'approve') === rejected);
 
   const replaySeen = new Set();
   runWorkflow(workflow.id, workflow.scenarios[0].input, { seen: replaySeen });
@@ -82,18 +89,24 @@ for (const workflow of workflows) {
   check(`${workflow.id}: unavailable dependency schedules bounded retry`, retry.state.code === runStates.retry.code && retry.result.retry.maxAttempts === 3 && retry.adapter.writesPerformed === 0);
 }
 
-const [home, detail, script, workflowScript, css, readme] = await Promise.all([
-  readFile('src/index.html', 'utf8'), readFile('src/workflow.html', 'utf8'), readFile('src/app.js', 'utf8'), readFile('src/workflow.js', 'utf8'), readFile('src/app.css', 'utf8'), readFile('README.md', 'utf8'),
+const [home, detail, workflowScript, css, readme, resultScript, sourceScript, viewScript] = await Promise.all([
+  readFile('src/index.html', 'utf8'), readFile('src/workflow.html', 'utf8'), readFile('src/workflow.js', 'utf8'), readFile('src/app.css', 'utf8'), readFile('README.md', 'utf8'),
+  readFile('src/lib/case-result.js', 'utf8'), readFile('src/lib/case-source.js', 'utf8'), readFile('scripts/site-views.mjs', 'utf8'),
 ]);
-const publicSource = [home, detail, script, workflowScript, css, readme, JSON.stringify(workflows)].join('\n');
+const publicSource = [home, detail, workflowScript, css, readme, resultScript, sourceScript, viewScript, JSON.stringify(workflows)].join('\n');
 check('German initial document language', home.includes('<html lang="de">') && detail.includes('<html lang="de">'));
-check('accessible landmarks and skip links', [home, detail].every((html) => html.includes('<main id="main">') && html.includes('skip-link')));
-check('all important items avoid carousel navigation', !/carousel|slider/i.test(home + script));
+check('accessible landmarks and skip links', [home, detail].every((html) => html.includes('<main id="main"') && html.includes('skip-link')));
+const homeContent = homeViews(workflows, polishedWorkflows);
+check('all ten direct workflow links are in the static HTML', workflows.every(({ slug }) => `${homeContent['flagship-list']}${homeContent['workflow-catalog']}`.includes(`href="./lab/${slug}/"`)));
 check('mobile and reduced motion CSS', /@media \(max-width: 7(?:60|80)px\)/.test(css) && css.includes('prefers-reduced-motion'));
-check('human decision interaction present', workflowScript.includes('applyHumanDecision') && detail.includes('menschlicher Freigabe'));
+check('human decision interaction and audit present', workflowScript.includes('applyHumanDecision') && resultScript.includes('decision-note') && detail.includes('Prüfprotokoll'));
 check('duplicate and dependency failure controls present', detail.includes('duplicate-button') && detail.includes('failure-button'));
-check('executed n8n evidence is visible on every detail page', detail.includes('n8n-canvas-image') && workflowScript.includes('inspectable-executed.png') && detail.includes('Engineering evidence'));
-check('truth status visible on home and detail', home.includes('Nicht kundenvalidiert') && detail.includes('nicht kundenvalidiert') && workflowScript.includes('workflow.status'));
+check('executed n8n evidence is available on every detail page', workflows.every((workflow) => detailViews(workflow)['technical-evidence'].includes(`${workflow.slug}-inspectable-executed.png`)));
+check('synthetic status and production boundaries are in the public HTML', home.includes('Synthetische Testdaten') && home.includes('Keine Schreibzugriffe auf Produktivsysteme') && detail.includes('Lokale Simulation mit synthetischen Daten'));
+check('each scenario only shows the PDF for its own source', polishedWorkflows.every((workflow) => workflow.scenarios.every((scenario) => {
+  const html = renderSource(workflow, scenario);
+  return html.includes(workflow.controlTower.sourcePdf) === (scenario.id === workflow.controlTower.focusScenario);
+})));
 check('no common secret patterns', !/(gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|sb_secret_|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,})/.test(publicSource));
 check('no invented commercial metrics', !/\b\d+\s*(customers?|Kunden|clients?)\b|\b\d+%\s*(saved|gespart|weniger)/i.test(publicSource));
 

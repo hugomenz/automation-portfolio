@@ -1,109 +1,84 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#111916" />
-    <title>Workflow — Industrial Automation Lab</title>
-    <meta name="description" content="Interaktive synthetische Workflow-Demo mit Ausnahmeweg und menschlicher Freigabe." />
-    <meta name="robots" content="index,follow" />
-    <link rel="stylesheet" href="../../app.css?v=20260814-3" />
-    <script type="module" src="../../workflow.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142d2b">
+    <!-- page-metadata -->
+    <link rel="stylesheet" href="../../__SITE_ASSETS__/app.css">
+    <script type="module" src="../../__SITE_ASSETS__/workflow.js"></script>
   </head>
-  <body data-page="workflow" data-workflow="__WORKFLOW_SLUG__">
+  <body data-workflow="__WORKFLOW_SLUG__">
     <a class="skip-link" href="#main">Zum Inhalt</a>
-    <header class="site-header">
-      <a class="brand" href="../../" aria-label="Zur Lab-Startseite"><span class="brand-mark" aria-hidden="true">HM</span><span><strong>Industrial Automation Lab</strong><small>Hugo Menz · Stuttgart</small></span></a>
-      <nav aria-label="Workflow-Navigation"><a href="../../#control-towers">Control Towers</a><a href="../../#lab">Alle 10</a><a class="nav-cta" href="https://github.com/hugomenz/automation-portfolio">GitHub ↗</a></nav>
-    </header>
+    <!-- site-header -->
+    <main id="main" class="shell" tabindex="-1">
+      <!-- workflow-introduction -->
 
-    <main id="main">
-      <section class="workflow-header shell">
-        <div class="workflow-title-block">
-          <a class="back-link" href="../../">← Industrial Automation Lab</a>
-          <p class="eyebrow" id="workflow-eyebrow"><span></span> Workflow</p>
-          <h1 id="workflow-title">Workflow wird geladen</h1>
-          <p id="workflow-problem"></p>
+      <section class="workbench" aria-labelledby="workbench-title">
+        <div class="workbench-heading">
+          <h2 id="workbench-title">Interaktive Fallprüfung</h2>
+          <p>Lokale Simulation mit synthetischen Daten. Die Zielsysteme sind getrennt.</p>
         </div>
-        <div class="workflow-summary">
-          <div><span>Buyer</span><strong id="workflow-buyer"></strong></div>
-          <div><span>Konkrete Verbesserung</span><strong id="workflow-improvement"></strong></div>
-          <div class="badge-row" id="workflow-badges"></div>
-        </div>
-      </section>
-
-      <section class="demo-shell shell" aria-labelledby="demo-title">
-        <div class="demo-toolbar">
-          <div><span class="live-dot"></span><strong id="demo-title">Synthetic case</strong><small id="demo-system-name">Industrial workflow</small></div>
-          <div class="scenario-tabs" id="scenario-tabs" role="tablist" aria-label="Testfälle"></div>
-        </div>
-
-        <div class="case-console">
-          <section class="source-viewer" aria-labelledby="source-title">
-            <div class="pane-head">
-              <div><span>01 · QUELLE</span><h2 id="source-title">Originalbeleg</h2></div>
-              <span class="source-security">SYNTHETISCH</span>
-            </div>
-            <div class="document-toolbar"><span id="source-name">Quelldokument</span><span id="source-meta"></span><a id="source-pdf" href="#" target="_blank" rel="noreferrer">PDF öffnen ↗</a></div>
-            <div class="document-stage" id="document-stage">
-              <img id="source-image" src="" alt="" />
-              <div class="scan-line" aria-hidden="true"></div>
-              <span class="source-pin pin-one">Quelle</span>
-              <span class="source-pin pin-two">Abweichung</span>
-            </div>
-          </section>
-
-          <section class="analysis-view" aria-labelledby="analysis-title" aria-live="polite">
-            <div class="pane-head">
-              <div><span>02 · PRÜFUNG</span><h2 id="analysis-title">Kontrollpaket</h2></div>
-              <span id="result-state" class="state-chip">Bereit</span>
-            </div>
-            <div id="result-content" class="result-content">
-              <div class="ready-panel"><span class="ready-icon">↗</span><strong>Beleg ist bereit.</strong><p>Starte die Demo, um Extraktion, Agentenprüfung, Ausnahme und menschliche Entscheidung zu sehen.</p></div>
-            </div>
-            <div class="run-bar">
-              <button class="button primary" id="run-button" type="button">Fall analysieren</button>
-              <button class="button secondary" id="duplicate-button" type="button">Replay testen</button>
-              <button class="text-action" id="failure-button" type="button">Technischen Fehler simulieren</button>
-            </div>
-          </section>
-        </div>
-
-        <div class="department-panel">
-          <div class="panel-label"><span>03 · HANDOFF</span><strong>Abteilungen und Verantwortungen</strong></div>
-          <div id="department-flow" class="department-flow"></div>
-        </div>
-
-        <div class="agent-panel">
-          <div class="panel-label"><span>AI LAYER</span><strong>Begrenzte Aufgaben, sichtbare Übergaben</strong></div>
-          <div id="agent-flow" class="agent-flow"></div>
-          <div class="integration-health"><span><i class="ok"></i> Groq</span><span><i class="ok"></i> Supabase</span><span><i></i> Zieladapter deaktiviert</span></div>
-        </div>
-      </section>
-
-      <section class="proof-section shell">
-        <details class="engineering-proof">
-          <summary><span>Engineering evidence</span><strong>n8n-Canvas, Fehlerpfade und Testgrenzen ansehen</strong><b>+</b></summary>
-          <div class="proof-grid">
-            <figure><div class="canvas-bar"><span>UNPUBLISHED TEST WORKFLOW</span><span id="canvas-proof-type">GROQ + SUPABASE</span></div><img id="n8n-canvas-image" src="" alt="" loading="lazy" /><figcaption id="n8n-proof-caption"></figcaption></figure>
-            <div class="proof-facts">
-              <article><span>01</span><strong>Evidence first</strong><p>Dokument oder Bild bleibt neben den extrahierten Feldern sichtbar.</p></article>
-              <article><span>02</span><strong>Error handling</strong><p>Fallback, begrenzter Retry, Idempotenz und Operator-Incident sind explizite Pfade.</p></article>
-              <article><span>03</span><strong>Human gate</strong><p>Preis, Diagnose, Zahlung und Zielsystem-Write werden nie durch das Modell freigegeben.</p></article>
-              <article><span>04</span><strong>Audit</strong><p>Testfälle, Agent Runs, Events und Freigaben werden im Supabase-Testprojekt protokolliert.</p></article>
+        <noscript><p class="notice">Für die Fallprüfung ist JavaScript erforderlich. Die Beispielquelle und die technischen Nachweise sind auch ohne JavaScript verfügbar.</p></noscript>
+        <div class="case-toolbar">
+          <fieldset id="scenario-picker" disabled>
+            <legend>Testfall wählen</legend>
+            <!-- scenario-options -->
+          </fieldset>
+          <div class="case-actions">
+            <div class="case-status"><span id="result-state" class="state">Offen</span><a class="workspace-link" href="#result-title">Zum Prüfergebnis</a></div>
+            <div>
+              <button type="button" class="button primary" id="run-button" disabled>Fall prüfen</button>
+              <button type="button" class="button secondary" id="reset-button" hidden>Testfall zurücksetzen</button>
             </div>
           </div>
+        </div>
+        <p id="case-announcement" class="visually-hidden" role="status"></p>
+
+        <div class="workbench-grid">
+          <section class="source-pane" aria-labelledby="source-title">
+            <h3 id="source-title" tabindex="-1">Quelle zum Testfall</h3>
+            <div id="case-source"><!-- initial-source --></div>
+          </section>
+
+          <section class="result-pane" aria-labelledby="result-title">
+            <div class="result-heading">
+              <h3 id="result-title" tabindex="-1">Prüfergebnis</h3>
+              <a class="workspace-link" href="#source-title">Zur Quelle</a>
+            </div>
+            <div id="result-content"><!-- initial-result --></div>
+          </section>
+        </div>
+
+        <details id="audit-panel" class="disclosure">
+          <summary>Prüfprotokoll</summary>
+          <div id="audit-content"><p>Nach der Prüfung erscheinen hier der Lauf, seine Prüfschritte und Ihre Entscheidung.</p></div>
         </details>
       </section>
 
-      <section class="boundary-section shell">
-        <div><p class="eyebrow"><span></span> Systemgrenze</p><h2>Vorbereiten, nicht behaupten.</h2></div>
-        <p id="workflow-assessment"></p>
-        <dl><div><dt>System of Record</dt><dd id="workflow-sor"></dd></div><div><dt>Status</dt><dd>Synthetic Demo · nicht kundenvalidiert</dd></div><div><dt>Produktiv-Write</dt><dd>0 · Adapter deaktiviert</dd></div></dl>
+      <!-- responsibilities -->
+      <section class="technical-section" id="technik" aria-labelledby="technical-title">
+        <h2 id="technical-title">Technische Nachweise</h2>
+        <details class="disclosure">
+          <summary>Workflow, Schnittstellen und Testgrenzen</summary>
+          <!-- technical-evidence -->
+        </details>
+        <details class="disclosure" id="diagnostics">
+          <summary>Wiederholung und Verbindungsfehler testen</summary>
+          <div class="diagnostics-controls">
+            <div>
+              <p id="duplicate-help">Nach einer Fallprüfung lässt sich dieselbe Ereignis-ID erneut einreichen.</p>
+              <button type="button" class="button secondary" id="duplicate-button" aria-describedby="duplicate-help" disabled>Duplikat prüfen</button>
+            </div>
+            <div>
+              <p>Eine simulierte Störung zeigt die vorgesehene Wiederholung. Es läuft kein Timer.</p>
+              <button type="button" class="button secondary" id="failure-button" disabled>Verbindungsfehler simulieren</button>
+            </div>
+          </div>
+          <div id="diagnostics-result" role="status"></div>
+        </details>
       </section>
     </main>
-
-    <footer class="site-footer"><div class="shell footer-grid"><div><strong>Hugo Menz</strong><p>Industrial Automation Lab · Stuttgart</p></div><div><span>STATUS</span><p>Built and testable<br />Human-controlled AI</p></div><div><a href="../../">← Alle Experimente</a></div></div></footer>
+    <!-- site-footer -->
   </body>
 </html>

@@ -1,30 +1,23 @@
-# Design — Industrial Automation Lab
+# Design of the Industrial Automation Lab
 
-## Visual idea
+## Find a process
 
-An editorial industrial control sheet: warm technical paper outside, near-black inspection surfaces inside, lime for prepared states and safety orange/red for exceptions. The interface should look plausible beside a German ERP or service tool without copying one.
+The German homepage starts with three operations that a buyer can recognise from their own work. An actual synthetic purchase order shows how a unit price is checked against the article master. The three main demos describe the task and one exception each. The seven other workflows use a compact list with the input on each row.
 
-## Hierarchy
+The navigation follows those destinations. Technical evidence lives below the demos and in a disclosure on each detail page.
 
-The first viewport states the operational outcome and shows a compact cross-department control console. It does not lead with n8n or an integration-logo wall. Direct workflow discovery uses three flagship cards plus a compact ten-workflow index; no carousel hides evidence.
+## Review a case
 
-Each flagship detail page is a two-pane operations console: the original PDF/image on the left and the extracted control package on the right. Department handoffs and bounded agent roles sit directly below; the n8n canvas is available as progressive-disclosure engineering evidence.
+Select a synthetic scenario, check its source, run the local rules and record a decision. The document and the result are adjacent on wide screens. On small screens, the source and result stack and the comparison keeps the same columns. The main demos use dedicated tables for the order price, service evidence and invoice checks. Cases with no attached file show their structured input and available references.
 
-## Typography and colour
+A hard stop blocks approval in both the interface and the engine. The responsible person can reject the case and add a note. The audit log records the reference, checks and decision. Duplicate and dependency simulations use a separate output so they do not overwrite the case or approval. Back and forward restore the selected scenario and its review within the current page session.
 
-Use system sans-serif for durable rendering and system monospace for IDs, sources, states and controls. Core colours are near-black `#111916`, technical paper `#f3f4f0`, lime `#b8f34b`, exception orange `#ff7043`, stop red `#e54e45`, evidence blue `#5575f5` and agent purple `#8c68e8`.
+## Visual and accessibility system
 
-## Interaction
+The palette uses warm paper and deep teal with amber for review and red for a block. Text describes every state. System fonts carry most of the UI, with monospace reserved for identifiers and raw data. Rules, sample data and source references use native tables, definition lists and disclosure controls. Scenario selection uses native radios. Focus, contrast, touch targets and responsive reflow are part of the browser review.
 
-Three scenarios are always visible. Replay demonstrates idempotency. A simulated adapter failure demonstrates bounded retry. Approval changes only local demo state and keeps `0 writes` visible.
+## Implementation and boundaries
 
-## Accessibility
+The Node build renders the navigation, catalogue, headings and default examples to static HTML. Each route has a canonical URL and structured metadata. The homepage needs no client JavaScript. Versioned asset URLs and WebP previews reduce initial transfer. The original evidence remains available separately.
 
-German initial HTML, semantic headings and landmarks, skip links, labelled tabs and controls, visible focus, keyboard-operable disclosure widgets, reduced-motion support and responsive layouts at desktop and 390px mobile.
-
-## Truth guardrails
-
-- Status labels come from the approved taxonomy.
-- Synthetic data is never presented as customer evidence.
-- Confidence never replaces source evidence or a critical human decision.
-- No stock metric, customer logo, testimonial, saving or ROI is shown.
+The browser runs the deterministic engine with synthetic data and no external writes. The n8n exports and separate test-account evidence cover integrations. The lab has no customer validation or measured production outcomes.

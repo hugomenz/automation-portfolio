@@ -2,7 +2,7 @@
 
 [Public lab](https://hugomenz.github.io/automation-portfolio/) · [Opportunity matrix](docs/OPPORTUNITY_MATRIX.md) · [n8n proof layer](n8n/README.md) · [German content factory](content/linkedin/README.md)
 
-![Industrial Automation Lab home](docs/screenshots/lab/home-control-towers-v2.png)
+The public site opens with three interactive demos, a compact catalogue of the seven other workflows and technical records for each process. See [Design](DESIGN.md) for the case review flow.
 
 Ten functional industrial workflow prototypes for machinery, service, procurement, quality and operations. The lab starts with a person losing time or capacity and ends with a concrete, inspectable improvement. Technology remains implementation infrastructure rather than the commercial promise.
 
@@ -30,11 +30,11 @@ Ten functional industrial workflow prototypes for machinery, service, procuremen
 | 09 | Maintenance Report → Actions | Instandhaltung / Service Operations | [Maßnahmen vorbereiten](https://hugomenz.github.io/automation-portfolio/lab/maintenance-report-actions/) | [README](workflows/maintenance-report-actions/README.md) |
 | 10 | Trade Fair Lead Processing | Vertrieb / Sales Operations | [Messekontakt nachbereiten](https://hugomenz.github.io/automation-portfolio/lab/trade-fair-lead-processing/) | [README](workflows/trade-fair-lead-processing/README.md) |
 
-## Three polished demos
+## Three main demos
 
 The implementation hypothesis prioritises Order Intake, Service Triage and Invoice/PO Matching. They combine a clear buyer, frequent work, visible error cost, accessible inputs and a credible human boundary.
 
-| Demo | Strong stop condition | Product UI | Executed n8n canvas | 35-second demo |
+| Demo | Strong stop condition | Archive of the previous UI | Executed n8n canvas | Archived 35-second demo |
 |---|---|---|---|---|
 | Order-to-ERP Control Tower | unknown article or price deviation | [PNG](docs/screenshots/lab/order-control-tower-exception.png) | [PNG](docs/screenshots/n8n/customer-order-intake-inspectable-executed.png) | [MP4](content/linkedin/customer-order-intake/assets/demo-30s.mp4) |
 | Service Incident Command | safety-related message; no remote diagnosis | [PNG](docs/screenshots/lab/service-incident-command.png) | [PNG](docs/screenshots/n8n/machine-service-triage-inspectable-executed.png) | [MP4](content/linkedin/machine-service-triage/assets/demo-30s.mp4) |
@@ -51,7 +51,7 @@ npm run check
 python -m http.server 4173 --directory dist
 ```
 
-Open `http://127.0.0.1:4173/`. Every detail route offers three scenarios plus duplicate replay and a simulated unavailable adapter. Approval changes only the local demo state; it never calls an external service.
+Open `http://127.0.0.1:4173/`. Every detail route offers three scenarios plus duplicate replay and a simulated unavailable adapter. Approval changes only the local demo state. Hard stops prevent approval and can be rejected with an audit note. The browser never calls an external service.
 
 `npm run check` generates and verifies:
 
@@ -68,7 +68,7 @@ Open `http://127.0.0.1:4173/`. Every detail route offers three scenarios plus du
 
 - `src/data/catalog.js` — problem, buyer, opportunity scores and synthetic scenarios.
 - `src/lib/engine.js` — deterministic domain checks and shared run controls.
-- `workflows/` — one README and three fixtures per workflow.
+- `workflows/` — one README and six fixtures per workflow.
 - `n8n/workflows/` — importable sanitized exports: 40-node deterministic prototypes plus three 46–48-node Groq/Supabase control towers, all with `active: false`.
 - `supabase/` — idempotent synthetic test schema and master-data seed; no credential material.
 - `content/linkedin/` — local German posts, visual briefs, storyboards, video scripts and assets; nothing published.
