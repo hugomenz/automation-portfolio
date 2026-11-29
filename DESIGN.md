@@ -14,7 +14,9 @@ A hard stop blocks approval in both the interface and the engine. The responsibl
 
 ## Visual and accessibility system
 
-The palette uses warm paper and deep teal with amber for review and red for a block. Text describes every state. System fonts carry most of the UI, with monospace reserved for identifiers and raw data. Rules, sample data and source references use native tables, definition lists and disclosure controls. Scenario selection uses native radios. Focus, contrast, touch targets and responsive reflow are part of the browser review.
+The site follows the system colour preference. The dark theme uses neutral greys. Both themes use blue for actions and focus, and amber for reviews and blocks. The state above the work area names a hard stop explicitly. Evidence keeps its original colours.
+
+System fonts carry most of the UI, with monospace reserved for identifiers and raw data. Rules, sample data and source references use native tables, definition lists and disclosure controls. Scenario selection uses native radios. Focus, contrast, touch targets and responsive reflow are part of the browser review.
 
 ## Implementation and boundaries
 

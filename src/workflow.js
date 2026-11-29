@@ -35,12 +35,13 @@ function selectScenario(id, initial = false) {
     source.innerHTML = renderSource(workflow, scenario);
     updateResult();
   }
-  if (!initial) announcement.textContent = `${scenario.label}. ${current.run?.state.label ?? 'Fall bereit zur Prüfung.'}`;
+  if (!initial) announcement.textContent = `${scenario.label}. ${current.run ? state.textContent : 'Fall bereit zur Prüfung.'}`;
 }
 
 function updateResult() {
   const { run, note, diagnostic } = current;
-  state.textContent = run?.state.label ?? 'Offen';
+  const approvalBlocked = run?.result.blocked && run.decision === 'pending';
+  state.textContent = approvalBlocked ? 'Freigabe gesperrt' : run?.state.label ?? 'Offen';
   state.className = `state ${run?.state.tone ?? 'neutral'}`;
   content.innerHTML = run ? renderRun(workflow, scenario, run, note) : renderPending(workflow, scenario);
   audit.innerHTML = renderAudit(run, diagnostic);
