@@ -75,6 +75,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - if: needs.resolve.outputs.artifact != ''
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
       - name: Publish or remove the preview
         env:
           GH_TOKEN: ${{ github.token }}
