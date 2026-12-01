@@ -1,122 +1,55 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#111916" />
-    <title>Industrial Automation Lab — Hugo Menz</title>
-    <meta name="description" content="Drei testbare industrielle Control Towers und sieben Prozessprototypen: Dokumente lesen, Abweichungen erkennen, Abteilungen koordinieren und Menschen entscheiden lassen." />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://hugomenz.github.io/automation-portfolio/" />
-    <link rel="stylesheet" href="./app.css?v=20260814-3" />
-    <script type="module" src="./app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#242424" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+    <!-- page-metadata -->
+    <link rel="stylesheet" href="./__SITE_ASSETS__/app.css">
   </head>
-  <body data-page="home">
+  <body>
     <a class="skip-link" href="#main">Zum Inhalt</a>
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Industrial Automation Lab Startseite">
-        <span class="brand-mark" aria-hidden="true">HM</span>
-        <span><strong>Industrial Automation Lab</strong><small>Hugo Menz · Stuttgart</small></span>
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#control-towers">Control Towers</a>
-        <a href="#lab">10 Experimente</a>
-        <a class="nav-cta" href="https://github.com/hugomenz/automation-portfolio">GitHub ↗</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section class="hero shell">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Test-account integration · Synthetic data</p>
-          <h1>Automatisierung, die mehrere Abteilungen zusammenbringt.</h1>
-          <p>Dokumente und Bilder werden mit Groq gelesen, gegen synthetische Stammdaten in Supabase geprüft und als kontrollierte Übergabe vorbereitet. Kritische Entscheidungen bleiben beim Menschen.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#control-towers">Drei Systeme ansehen</a>
-            <a class="button secondary" href="#lab">Alle 10 Workflows</a>
-          </div>
-          <div class="truth-line"><strong>Built and testable</strong><span>Keine Kundendaten</span><span>Keine Produktions-Claims</span><span>Keine ERP-Writes</span></div>
+    <!-- site-header -->
+    <main id="main" tabindex="-1">
+      <section class="shell introduction" aria-labelledby="home-title">
+        <div class="intro-copy">
+          <h1 id="home-title">Automatisierung für den Maschinenbau</h1>
+          <p class="lede">Aufträge prüfen, Servicefälle einordnen und Rechnungen abgleichen. Die Demos zeigen, was sich vorbereiten lässt und wo das Fachteam entscheidet.</p>
+          <a class="button primary" href="#control-towers">Demos ansehen <span aria-hidden="true">↓</span></a>
+          <p class="test-scope">Synthetische Testdaten. Keine Schreibzugriffe auf Produktivsysteme.</p>
         </div>
-
-        <div class="hero-console" aria-label="Beispiel eines abteilungsübergreifenden Kontrollsystems">
-          <div class="console-top"><span>ORDER / 900144</span><span class="status review">Prüfung erforderlich</span></div>
-          <div class="console-body">
-            <div class="mini-document">
-              <span>BESTELLUNG</span><b>PO 900144</b>
-              <i></i><i></i><i></i>
-              <div><small>HM-GRD-500</small><strong>221,00 €</strong></div>
-            </div>
-            <div class="console-analysis">
-              <span class="agent-tag">GROQ · EVIDENCE</span>
-              <strong>Preisabweichung erkannt</strong>
-              <p>Bestellung 221,00 €<br />Stammpreis 240,50 €</p>
-              <div class="delta">−8,1 %</div>
-            </div>
-          </div>
-          <div class="console-flow" aria-label="Abteilungen">
-            <span class="sales">Vertrieb</span><i>→</i><span class="data">Stammdaten</span><i>→</i><span class="planning">Planung</span><i>→</i><span class="human">Freigabe</span>
-          </div>
-          <div class="console-foot"><span>Supabase audit trail</span><b>ERP-Entwurf wartet auf Mensch</b></div>
-        </div>
+        <!-- example -->
       </section>
 
-      <section class="proof-bar" aria-label="Technische Evidenz">
+      <section id="control-towers" class="shell flagship-section" aria-labelledby="flagship-title">
+        <h2 id="flagship-title" class="section-heading">Drei interaktive Demos</h2>
+        <!-- flagship-list -->
+      </section>
+
+      <section id="lab" class="catalog-section" aria-labelledby="catalog-title">
         <div class="shell">
-          <span><b>10</b> funktionale Workflows</span>
-          <span><b>3</b> multimodale Control Towers</span>
-          <span><b>6</b> Supabase Lab-Tabellen</span>
-          <span><b>0</b> autonome Produktiv-Writes</span>
-        </div>
-      </section>
-
-      <section id="control-towers" class="section shell">
-        <div class="section-heading compact">
-          <div><p class="eyebrow"><span></span> Flagship systems</p><h2>Drei Prozesse, drei unterschiedliche Systeme.</h2></div>
-          <p>Jede Demo beginnt beim echten Arbeitsgegenstand: Bestellung, Service-E-Mail oder Rechnung. Die Technik bleibt nachvollziehbar im Hintergrund.</p>
-        </div>
-        <div id="featured-list" class="tower-grid"></div>
-      </section>
-
-      <section class="orchestration-section">
-        <div class="shell orchestration-grid">
-          <div>
-            <p class="eyebrow light"><span></span> Nicht nur „E-Mail → Liste“</p>
-            <h2>Ein Fall bewegt sich durch Rollen, Regeln und Freigaben.</h2>
+          <div class="section-heading">
+            <h2 id="catalog-title">Workflow-Katalog</h2>
+            <p>Sieben weitere Workflows für Vertrieb, Service, Einkauf und Qualität.</p>
           </div>
-          <div class="orchestration-map">
-            <div class="map-lane"><span>01</span><strong>Eingang</strong><small>PDF · Bild · E-Mail</small></div>
-            <div class="map-lane"><span>02</span><strong>Evidence AI</strong><small>Groq · Quellen</small></div>
-            <div class="map-lane"><span>03</span><strong>Operations Data</strong><small>Supabase · Stamm</small></div>
-            <div class="map-lane"><span>04</span><strong>Fachbereiche</strong><small>Vertrieb · Service · Einkauf</small></div>
-            <div class="map-lane human"><span>05</span><strong>Mensch</strong><small>Freigeben · Stoppen</small></div>
-          </div>
+          <!-- workflow-catalog -->
         </div>
       </section>
 
-      <section id="lab" class="section shell">
-        <div class="section-heading compact">
-          <div><p class="eyebrow"><span></span> Industrial Automation Lab</p><h2>Zehn Experimente, ein klares Sicherheitsprinzip.</h2></div>
-          <p>Alle Fälle sind mit synthetischen Daten testbar. Die sieben kleineren Prototypen bleiben bewusst kompakt; die drei Control Towers sind visuell und technisch vertieft.</p>
+      <section id="technik" class="shell lab-notes" aria-labelledby="technical-title">
+        <div>
+          <h2 id="technical-title">So arbeitet das Labor</h2>
+          <p>Ein unabhängiges Projekt von Hugo Menz aus Stuttgart. Die zehn Workflows sind mit synthetischen Daten testbar. Sie wurden bisher ohne Kundeneinsatz geprüft.</p>
         </div>
-        <div id="workflow-index" class="workflow-grid"></div>
-      </section>
-
-      <section class="decision-section shell">
-        <div class="decision-card">
-          <span class="decision-icon">!</span>
-          <div><p class="eyebrow"><span></span> Human-controlled AI</p><h2>Manchmal ist „nicht weitermachen“ das beste Ergebnis.</h2></div>
-          <p>Unbekannter Artikel, unklare Maschine, widersprüchliche Anforderung oder geänderte IBAN: Unsicherheit wird sichtbar, der Vorgang stoppt und die zuständige Person bekommt eine prüfbare Entscheidungsgrundlage.</p>
-        </div>
+        <dl class="summary-list">
+          <div><dt>Browser-Demos</dt><dd>Lokale Regelprüfung mit Originalbeispielen und einem Prüfprotokoll. Eine Freigabe gilt für den Testlauf.</dd></div>
+          <div><dt>Technische Nachweise</dt><dd>Drei n8n-Workflows nutzen Groq und Supabase in Testkonten. Die übrigen sieben verwenden simulierte Schnittstellen. Die Zieladapter sind deaktiviert.</dd></div>
+          <div><dt>Quellcode und Testfälle</dt><dd><a href="https://github.com/hugomenz/automation-portfolio">Repository auf GitHub ansehen</a></dd></div>
+        </dl>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="shell footer-grid">
-        <div><strong>Hugo Menz</strong><p>Sondermaschinenbau × Software × kontrollierte Automatisierung.<br />Stuttgart, Deutschland.</p></div>
-        <div><span>WAHRHEITSSTATUS</span><p>Synthetic Demo<br />Built and testable<br />Nicht kundenvalidiert</p></div>
-        <div><span>EVIDENZ</span><a href="https://github.com/hugomenz/automation-portfolio">Repository ↗</a><a href="https://github.com/hugomenz">GitHub Profil ↗</a></div>
-      </div>
-    </footer>
+    <!-- site-footer -->
   </body>
 </html>

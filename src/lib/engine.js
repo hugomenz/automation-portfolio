@@ -263,7 +263,8 @@ export function runWorkflow(workflowId, input, context = {}) {
 
 export function applyHumanDecision(run, decision, note = '') {
   if (!['approve', 'reject'].includes(decision)) throw new Error('Decision must be approve or reject');
-  if (!run.humanRequired || run.state.code === runStates.duplicate.code || run.state.code === runStates.retry.code) return run;
+  if (!run.humanRequired || run.decision !== 'pending') return run;
+  if (decision === 'approve' && run.result.blocked) return run;
   const approved = decision === 'approve';
   return {
     ...run,
