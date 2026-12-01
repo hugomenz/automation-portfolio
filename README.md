@@ -64,6 +64,12 @@ Open `http://127.0.0.1:4173/`. Every detail route offers three scenarios plus du
 - 10 direct static routes, sitemap and metadata;
 - secret and unsupported-claim checks.
 
+## Pull request previews
+
+Add the `deploy-preview` label to an open PR targeting `main`. GitHub Actions builds the PR's current commit and posts a link in the conversation. New commits rebuild the same preview and update that comment. Removing the label or closing the PR deletes the preview and updates the comment.
+
+The [preview setup guide](docs/PR_PREVIEWS.md) covers the one-time hosting setup, permissions and fork behaviour.
+
 ## Repository map
 
 - `src/data/catalog.js` — problem, buyer, opportunity scores and synthetic scenarios.

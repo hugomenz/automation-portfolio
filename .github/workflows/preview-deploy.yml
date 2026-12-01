@@ -1,0 +1,90 @@
+name: Manage on-demand PR previews
+
+on:
+  workflow_run:
+    workflows: [Build on-demand PR preview]
+    types: [completed]
+  pull_request_target:
+    branches: [main]
+    types: [unlabeled, closed]
+  push:
+    branches: [main]
+    paths: [.github/workflows/preview-deploy.yml]
+
+permissions: {}
+
+jobs:
+  create-label:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Ensure the deploy-preview label exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --silent "repos/${GITHUB_REPOSITORY}/labels/deploy-preview"; then
+            gh label create deploy-preview --repo "$GITHUB_REPOSITORY" \
+              --color 1d76db --description "Build and publish a temporary PR preview"
+          fi
+
+  resolve:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'pull_request_target' &&
+        ((github.event.action == 'unlabeled' && github.event.label.name == 'deploy-preview') ||
+         (github.event.action == 'closed' &&
+          contains(github.event.pull_request.labels.*.name, 'deploy-preview'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.resolve.outputs.number }}
+      artifact: ${{ steps.resolve.outputs.artifact }}
+      commit: ${{ steps.resolve.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Identify the pull request and its build
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/preview.py resolve
+
+  reconcile:
+    needs: resolve
+    if: needs.resolve.outputs.number != ''
+    concurrency:
+      group: preview-deploy-${{ needs.resolve.outputs.number }}
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview-host
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - if: needs.resolve.outputs.artifact != ''
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Publish or remove the preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PREVIEW_NUMBER: ${{ needs.resolve.outputs.number }}
+          PREVIEW_ARTIFACT: ${{ needs.resolve.outputs.artifact }}
+          PREVIEW_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: python3 .github/scripts/preview.py reconcile
