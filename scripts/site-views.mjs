@@ -71,7 +71,7 @@ function homeExample(workflow) {
 
 export function homeViews(workflows, featured) {
   const url = `${origin}/`;
-  const description = 'Interaktive Demos für den Maschinenbau: Kundenaufträge prüfen, Servicefälle einordnen und Rechnungen abgleichen. Zehn Workflows mit synthetischen Daten.';
+  const description = 'Hugo Menz zeigt zehn testbare Workflows für den Maschinenbau. Prüfen Sie Bestellungen, Servicefälle und Rechnungen in drei interaktiven Demos mit synthetischen Daten.';
   const mainExample = flagshipPresentation[featured[0].id];
 
   return {
